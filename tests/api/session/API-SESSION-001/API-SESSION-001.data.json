@@ -1,0 +1,30 @@
+{
+  "input": {
+    "buyer": {
+      "name": "API Buyer",
+      "emailTemplate": "session-{uuid}@example.test",
+      "password": "FormaSession2026!",
+      "role": "buyer"
+    },
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "invalidPassword": "wrong-password",
+    "logout": {}
+  },
+  "expected": {
+    "unauthorizedStatus": 401,
+    "cartLines": 1,
+    "emptyCart": [],
+    "forbiddenUserFields": [
+      "passwordHash",
+      "passwordSalt"
+    ],
+    "registrationStatus": 201,
+    "cartStatus": 200,
+    "logoutStatus": 200,
+    "loginStatus": 200
+  }
+}

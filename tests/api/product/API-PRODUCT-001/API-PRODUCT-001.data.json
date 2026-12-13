@@ -1,0 +1,42 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-{uuid}@example.test",
+    "referenceProductId": "p2"
+  },
+  "input": {
+    "name": "  Coverage Tee  ",
+    "description": "Cotton tee for an isolated product case.",
+    "price": 0,
+    "category": "T-shirts",
+    "imageKey": "basic-tee",
+    "variants": [
+      {
+        "id": "coverage-m",
+        "size": "m",
+        "color": " White ",
+        "colorHex": "invalid",
+        "stock": 5
+      }
+    ]
+  },
+  "expected": {
+    "result": {
+      "status": 200,
+      "name": "Coverage Tee",
+      "price": 0,
+      "active": true,
+      "variants": [
+        {
+          "id": "coverage-m",
+          "size": "M",
+          "color": "White",
+          "colorHex": "#D5D5C9",
+          "stock": 5
+        }
+      ]
+    },
+    "sellerId": "",
+    "locale": "en-GB",
+    "message": "Publishing should return HTTP 200, active Coverage Tee at {price} cents and a normalized White M variant with stock five."
+  }
+}

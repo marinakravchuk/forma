@@ -1,0 +1,17 @@
+{
+  "preconditions": {
+    "user": {
+      "name": "Alex Example",
+      "email": "ui-invalid-{uuid}@example.test",
+      "password": "Coverage2026!",
+      "role": "buyer"
+    }
+  },
+  "input": {
+    "email": "",
+    "password": "WrongPassword2026!"
+  },
+  "expected": {
+    "error": "Incorrect email or password."
+  }
+}

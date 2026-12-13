@@ -1,0 +1,81 @@
+{
+  "preconditions": {
+    "product": {
+      "price": 3200,
+      "variants": [
+        {
+          "id": "white-m",
+          "size": "M",
+          "color": "White",
+          "colorHex": "#FFFFFF",
+          "stock": 3
+        }
+      ],
+      "name": "Checkout Test Tee",
+      "description": "A product for an isolated checkout case.",
+      "category": "T-shirts",
+      "imageKey": "basic-tee"
+    },
+    "quantity": 2,
+    "remainingStock": 1,
+    "sellerEmail": "stock-seller-{uuid}@example.test",
+    "buyerEmail": "stock-buyer-{uuid}@example.test"
+  },
+  "input": {
+    "contact": {
+      "recipientName": "Alex Example"
+    },
+    "shippingAddress": {
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001"
+    },
+    "correctedQuantity": 1
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "delivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "absent": 0,
+    "error": "Product «{name}», {size}, {color}: stock has changed. Check your bag.",
+    "stockWarning": "Stock changed. Available {stock} pcs.",
+    "staleQuantity": "",
+    "correctedQuantity": "",
+    "confirmation": "Order confirmed.",
+    "notificationPattern": "^Order FM-\\d+ confirmed\\.$",
+    "numberPattern": "^FM-\\d+$",
+    "retained": {
+      "name": "Alex Example",
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001",
+      "total": "",
+      "submit": "Place order for {total}"
+    },
+    "order": {
+      "names": [
+        ""
+      ],
+      "variants": [
+        "Size {size} · {color}"
+      ],
+      "quantities": [
+        "{quantity} pcs. × {price}"
+      ],
+      "recipient": "Alex Example",
+      "address": "Calle Demo 12\nMadrid, 28001",
+      "total": "",
+      "bagLabel": "Open bag, items: 0"
+    },
+    "messages": {
+      "rejection": "Checkout should reject the stale quantity with \"{error}\".",
+      "retained": "After reducing the quantity, checkout should retain Alex Example, Calle Demo 12, Madrid, 28001 and show total {total} and button \"{submit}\".",
+      "order": "The recovered order should contain {quantity} {name}, {size}, {color}, at {price}, total {total}, delivery to Alex Example at Calle Demo 12, Madrid, 28001, and an empty bag."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "buyerEmail": "checkout-{uuid}@example.test"
+  },
+  "input": {
+    "order": {
+      "name": "Alex Example",
+      "delivery": "pickup"
+    }
+  },
+  "expected": {
+    "order": {
+      "subtotal": 0,
+      "shippingCost": 0,
+      "total": 0,
+      "shipping": {
+        "address": "",
+        "city": "",
+        "postalCode": ""
+      }
+    },
+    "status": 201,
+    "locale": "en-GB",
+    "message": "The order should use catalog unit price {price} cents, subtotal {subtotal}, delivery {shipping} and total {total} cents."
+  }
+}

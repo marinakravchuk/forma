@@ -1,0 +1,9 @@
+{
+  "preconditions": {
+    "buyerEmail": "e2e-{uuid}@example.test"
+  },
+  "expected": {
+    "notification": "Signed out.",
+    "bagLabel": "Open bag, items: 0"
+  }
+}

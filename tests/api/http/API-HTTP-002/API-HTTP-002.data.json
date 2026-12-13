@@ -1,0 +1,18 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test"
+  },
+  "input": {
+    "character": "x",
+    "length": 65537,
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "expected": {
+    "status": 413,
+    "error": {
+      "error": "Request body is too large."
+    }
+  }
+}

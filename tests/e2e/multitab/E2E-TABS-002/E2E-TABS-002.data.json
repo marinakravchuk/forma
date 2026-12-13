@@ -1,0 +1,84 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 2
+    },
+    "buyer": {
+      "name": "Alex Tabs",
+      "email": "tabs-auth-{uuid}@example.test",
+      "password": "TabsRecovery2026!",
+      "role": "buyer"
+    }
+  },
+  "input": {
+    "contact": {
+      "recipientName": "Alex Example"
+    },
+    "shippingAddress": {
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001"
+    },
+    "credentials": {
+      "email": "",
+      "password": ""
+    }
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "delivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "form": {
+      "name": "Alex Example",
+      "email": "",
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001",
+      "submit": "Place order for {total}"
+    },
+    "order": {
+      "names": [
+        ""
+      ],
+      "variants": [
+        "Size {size} · {color}"
+      ],
+      "quantities": [
+        "{quantity} pcs. × {price}"
+      ],
+      "recipient": "Alex Example",
+      "address": "Calle Demo 12\nMadrid, 28001",
+      "total": "",
+      "bagLabel": "Open bag, items: 0"
+    },
+    "history": {
+      "count": 1,
+      "number": "Order {number}",
+      "total": "",
+      "quantity": "{quantity} pcs.",
+      "status": "New"
+    },
+    "messages": {
+      "form": "Checkout should show Alex Example, the registered buyer email, Calle Demo 12, Madrid, 28001 and submit text \"{submit}\".",
+      "order": "The order should contain {quantity} {color} {size} {name} at {price} each, total {total}, delivery to Alex Example at Calle Demo 12, Madrid, 28001, and an empty bag.",
+      "history": "The single history card should reference the confirmed order number, show {quantity} pcs., total {total}, and status New."
+    },
+    "confirmation": "Order confirmed.",
+    "numberPattern": "^FM-\\d+$",
+    "notificationPattern": "^Order FM-\\d+ confirmed\\.$",
+    "absent": 0,
+    "bagLabel": "Open bag, items: {quantity}",
+    "error": "Sign in to continue.",
+    "signedOut": "Signed out.",
+    "guestLabel": "Sign in to your account",
+    "greeting": "Hello, {name}.",
+    "noOrders": "No orders yet"
+  }
+}

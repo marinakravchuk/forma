@@ -1,0 +1,23 @@
+{
+  "input": {
+    "shortName": "A",
+    "name": "Alex Validation",
+    "invalidEmail": "alex.example.test",
+    "email": "auth-signup-recovery-{uuid}@example.test",
+    "shortPassword": "short",
+    "password": "Registration2026!"
+  },
+  "expected": {
+    "empty": "",
+    "absent": 0,
+    "missing": true,
+    "tooShort": true,
+    "emailMismatch": true,
+    "name": "Alex Validation",
+    "email": "",
+    "greeting": "Hello, Alex Validation.",
+    "notification": "Hello, Alex Validation.",
+    "signedOut": "Signed out.",
+    "guestLabel": "Sign in to your account"
+  }
+}

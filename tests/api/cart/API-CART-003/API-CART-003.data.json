@@ -1,0 +1,24 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "input": {
+    "increase": {
+      "lineId": "p2:p2-1-m",
+      "quantity": 3
+    },
+    "remove": {
+      "lineId": "p2:p2-1-m",
+      "quantity": 0
+    }
+  },
+  "expected": {
+    "status": 200,
+    "quantity": 3,
+    "empty": []
+  }
+}

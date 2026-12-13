@@ -1,0 +1,13 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "expected": {
+    "empty": "Your bag is empty",
+    "bagLabel": "Open bag, items: 0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "forma",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web",
+    "framework",
+    "tests"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "rolldown": "1.4.0",
+    "typescript": "7.0.2",
+    "@types/node": "^24.0.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "typecheck": "tsc --noEmit && npm run typecheck -w web",
+    "check:steps": "node scripts/check-step-order.mjs",
+    "check:code": "npm run check:steps && npm run typecheck && tsc -p scripts/tsconfig.ci.json",
+    "check:pr": "npm run check:code",
+    "ci:pr": "npm run check:code",
+    "test:case": "node scripts/ci.mjs case",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug=inspector",
+    "report": "playwright show-report",
+    "preview": "npm run preview -w web -- --port 4174",
+    "test:regression": "node scripts/ci.mjs full",
+    "check:pages": "node scripts/check-pages.mjs"
+  }
+}

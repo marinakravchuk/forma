@@ -1,0 +1,21 @@
+{
+  "input": {
+    "name": "  Alex Example  ",
+    "email": "  SELLER-{uuid}@EXAMPLE.TEST  ",
+    "password": "Coverage2026!",
+    "role": "seller",
+    "shopName": "Coverage Studio",
+    "city": "Madrid"
+  },
+  "expected": {
+    "status": 201,
+    "name": "Alex Example",
+    "role": "seller",
+    "isDemo": false,
+    "privateFields": [
+      "password",
+      "passwordHash",
+      "passwordSalt"
+    ]
+  }
+}

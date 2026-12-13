@@ -1,0 +1,14 @@
+{
+  "input": {
+    "productId": "p2",
+    "colour": "Black",
+    "size": "L"
+  },
+  "expected": {
+    "name": "Core Tee",
+    "colour": "Black",
+    "size": "L",
+    "quantity": "1",
+    "notification": "Added to bag"
+  }
+}

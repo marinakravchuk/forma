@@ -1,0 +1,11 @@
+{
+  "input": {
+    "name": "Alex Example",
+    "email": "ui-signup-{uuid}@example.test",
+    "password": "Coverage2026!"
+  },
+  "expected": {
+    "greeting": "Hello, Alex Example.",
+    "notification": "Hello, Alex Example."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "preconditions": {
+    "product": {
+      "variants": [
+        {
+          "id": "white-m",
+          "size": "M",
+          "color": "White",
+          "colorHex": "#FFFFFF",
+          "stock": 3
+        }
+      ],
+      "name": "Checkout Test Tee",
+      "description": "A product for an isolated checkout case.",
+      "category": "T-shirts",
+      "imageKey": "basic-tee"
+    },
+    "sellerEmail": "boundary-seller-{uuid}@example.test",
+    "buyerEmail": "boundary-buyer-{uuid}@example.test",
+    "quantity": 1
+  },
+  "input": {
+    "order": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    }
+  },
+  "variants": [
+    {
+      "name": "below the threshold",
+      "preconditions": {
+        "price": 11999
+      },
+      "expected": {
+        "subtotal": 0,
+        "shippingCost": 590,
+        "total": 0
+      }
+    },
+    {
+      "name": "at the threshold",
+      "preconditions": {
+        "price": 12000
+      },
+      "expected": {
+        "subtotal": 0,
+        "shippingCost": 0,
+        "total": 0
+      }
+    },
+    {
+      "name": "above the threshold",
+      "preconditions": {
+        "price": 12001
+      },
+      "expected": {
+        "subtotal": 0,
+        "shippingCost": 0,
+        "total": 0
+      }
+    }
+  ],
+  "expected": {
+    "createStatus": 201
+  }
+}

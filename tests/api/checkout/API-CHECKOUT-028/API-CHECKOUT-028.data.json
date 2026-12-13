@@ -1,0 +1,20 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "buyerEmail": "checkout-{uuid}@example.test"
+  },
+  "input": {
+    "body": "{\"name\":",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  },
+  "expected": {
+    "status": 400,
+    "error": "Invalid JSON."
+  }
+}

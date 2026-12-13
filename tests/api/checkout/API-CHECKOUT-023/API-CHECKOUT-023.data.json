@@ -1,0 +1,68 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "buyerEmail": "validation-{uuid}@example.test"
+  },
+  "variants": [
+    {
+      "name": "fractional quantity",
+      "input": {
+        "body": {
+          "productId": "p2",
+          "variantId": "p2-1-m",
+          "quantity": 1.5
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Invalid quantity."
+      }
+    },
+    {
+      "name": "zero quantity",
+      "input": {
+        "body": {
+          "productId": "p2",
+          "variantId": "p2-1-m",
+          "quantity": 0
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Enter a whole number."
+      }
+    },
+    {
+      "name": "negative quantity",
+      "input": {
+        "body": {
+          "productId": "p2",
+          "variantId": "p2-1-m",
+          "quantity": -1
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Enter a whole number."
+      }
+    },
+    {
+      "name": "string quantity",
+      "input": {
+        "body": {
+          "productId": "p2",
+          "variantId": "p2-1-m",
+          "quantity": "1"
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Invalid quantity."
+      }
+    }
+  ]
+}

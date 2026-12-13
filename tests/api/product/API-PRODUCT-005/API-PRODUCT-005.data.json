@@ -1,0 +1,23 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-{uuid}@example.test"
+  },
+  "input": {
+    "update": {
+      "id": "p2",
+      "price": 1
+    },
+    "archive": {
+      "productId": "p2"
+    }
+  },
+  "expected": {
+    "status": 400,
+    "edit": {
+      "error": "You can only edit products in your shop."
+    },
+    "archive": {
+      "error": "You can only archive your own products."
+    }
+  }
+}

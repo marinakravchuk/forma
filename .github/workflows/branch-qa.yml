@@ -1,0 +1,52 @@
+name: FORMA branch QA
+run-name: QA · ${{ github.ref_name }} · ${{ inputs.case_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Test environment
+        type: choice
+        default: runner
+        options: [runner, qa]
+      case_id:
+        description: Test case ID, for example E2E-TABS-004
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  case:
+    name: Run one branch test
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate test code
+        run: npm run check:code
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test the selected branch
+        env:
+          CASE_ID: ${{ inputs.case_id }}
+          FORMA_TARGET: ${{ inputs.target == 'qa' && 'qa' || 'local' }}
+          FORMA_QA_BASE_URL: ${{ vars.FORMA_QA_BASE_URL }}
+        run: node scripts/ci.mjs case
+      - name: Save QA evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: qa-case-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-results/case/
+          retention-days: 7

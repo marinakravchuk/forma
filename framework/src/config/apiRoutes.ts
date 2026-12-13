@@ -1,0 +1,17 @@
+export const ApiRoutes = {
+  state: '/api/state',
+  session: '/api/session',
+  login: '/api/session/login',
+  logout: '/api/session/logout',
+  users: '/api/users',
+  cart: '/api/cart',
+  cartItems: '/api/cart/items',
+  orders: '/api/orders',
+  products: '/api/products',
+  saveProduct: '/api/products/save',
+  archiveProduct: '/api/products/archive',
+  cartQuantity: '/api/cart/quantity',
+  wishlist: '/api/wishlist',
+  orderStatus: '/api/orders/status',
+  reset: '/api/reset',
+} as const;

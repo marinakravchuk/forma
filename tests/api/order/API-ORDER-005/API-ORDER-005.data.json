@@ -1,0 +1,59 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "checkout": {
+      "name": "Alex Example",
+      "delivery": "standard",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001"
+    },
+    "seller": {
+      "email": "mono@forma.demo",
+      "password": "Forma2026!"
+    },
+    "otherCart": {
+      "productId": "p1",
+      "variantId": "p1-1-m",
+      "quantity": 1
+    },
+    "otherSeller": {
+      "email": "seller@forma.demo",
+      "password": "Forma2026!"
+    }
+  },
+  "input": {
+    "status": "cancelled"
+  },
+  "expected": {
+    "status": 200,
+    "partial": {
+      "status": "new",
+      "paymentStatus": "partially_refunded",
+      "refundAmount": 0
+    },
+    "full": {
+      "status": "cancelled",
+      "paymentStatus": "refunded",
+      "refundAmount": 0
+    },
+    "remainingOtherStock": 0,
+    "standardDelivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000,
+      "free": 0
+    },
+    "locale": "en-GB",
+    "orderId": "",
+    "messages": {
+      "partial": "The remaining order should stay new, be partially refunded and refund only the MONO item: {refund} cents.",
+      "full": "The complete order should become cancelled/refunded with refund {refund} cents, including shipping once.",
+      "stock": "STUDIO 04 stock should remain {stock} until its own item is cancelled."
+    }
+  }
+}

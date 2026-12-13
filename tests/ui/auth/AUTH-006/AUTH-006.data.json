@@ -1,0 +1,16 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-ui-{uuid}@example.test"
+  },
+  "input": {
+    "name": "Alex Seller",
+    "email": "ui-seller-{uuid}@example.test",
+    "password": "Coverage2026!",
+    "shopName": "Atlas Studio",
+    "city": "Madrid"
+  },
+  "expected": {
+    "error": "An account with this email already exists. Try signing in.",
+    "shop": "Atlas Studio"
+  }
+}

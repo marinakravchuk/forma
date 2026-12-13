@@ -1,0 +1,21 @@
+{
+  "input": {
+    "name": "Alex Seller",
+    "email": "ui-seller-{uuid}@example.test",
+    "password": "Coverage2026!",
+    "shopName": "Atlas Studio",
+    "city": "Madrid"
+  },
+  "expected": {
+    "notification": "Hello, Alex Seller.",
+    "heading": "Shop overview",
+    "shop": "Atlas Studio",
+    "city": "Madrid",
+    "metrics": [
+      "€0",
+      "0",
+      "€0",
+      "0"
+    ]
+  }
+}

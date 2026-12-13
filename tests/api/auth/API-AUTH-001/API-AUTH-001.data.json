@@ -1,0 +1,19 @@
+{
+  "input": {
+    "name": "  Alex Example  ",
+    "email": "  BUYER-{uuid}@EXAMPLE.TEST  ",
+    "password": "Coverage2026!",
+    "role": "buyer"
+  },
+  "expected": {
+    "status": 201,
+    "name": "Alex Example",
+    "role": "buyer",
+    "isDemo": false,
+    "privateFields": [
+      "password",
+      "passwordHash",
+      "passwordSalt"
+    ]
+  }
+}

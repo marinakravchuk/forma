@@ -1,0 +1,19 @@
+{
+  "input": {
+    "ascending": "price-asc",
+    "descending": "price-desc"
+  },
+  "expected": {
+    "ascending": [
+      ""
+    ],
+    "descending": [
+      ""
+    ],
+    "messages": {
+      "ascending": "The ascending collection should be: {products}.",
+      "descending": "The descending collection should be: {products}."
+    },
+    "locale": "en-GB"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "input": {},
+  "expected": {
+    "status": 200,
+    "currentUserId": null,
+    "cart": [],
+    "users": 6,
+    "products": 16
+  }
+}

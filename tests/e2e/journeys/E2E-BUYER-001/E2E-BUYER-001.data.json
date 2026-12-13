@@ -1,0 +1,94 @@
+{
+  "preconditions": {
+    "buyerEmail": "journey-buyer-{uuid}@example.test"
+  },
+  "input": {
+    "query": "core tee",
+    "productId": "p2",
+    "variantId": "p2-1-m",
+    "colour": "White",
+    "size": "M",
+    "quantity": 2,
+    "contact": {
+      "recipientName": "Alex Example"
+    },
+    "shippingAddress": {
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001"
+    }
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "delivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "searchNames": [
+      ""
+    ],
+    "productName": "",
+    "unitPrice": "",
+    "selected": "true",
+    "addedNotification": "Added to bag",
+    "added": {
+      "name": "",
+      "colour": "White",
+      "size": "M",
+      "quantity": "1"
+    },
+    "bag": {
+      "name": "",
+      "colour": "White",
+      "size": "M",
+      "quantity": "",
+      "total": "",
+      "label": "Open bag, items: {quantity}"
+    },
+    "form": {
+      "name": "Alex Example",
+      "email": "",
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001",
+      "submit": "Place order for {total}"
+    },
+    "confirmation": "Order confirmed.",
+    "notificationPattern": "^Order FM-\\d+ confirmed\\.$",
+    "numberPattern": "^FM-\\d+$",
+    "order": {
+      "names": [
+        ""
+      ],
+      "variants": [
+        "Size {size} · {color}"
+      ],
+      "quantities": [
+        "{quantity} pcs. × {price}"
+      ],
+      "recipient": "Alex Example",
+      "address": "Calle Demo 12\nMadrid, 28001",
+      "total": "",
+      "bagLabel": "Open bag, items: 0"
+    },
+    "history": {
+      "count": 1,
+      "number": "Order {number}",
+      "total": "",
+      "quantity": "{quantity} pcs.",
+      "status": "New"
+    },
+    "messages": {
+      "search": "Search should show exactly these products: {names}.",
+      "product": "The product page should show {name} at {price}.",
+      "added": "The bag should contain one White M {name} after adding it.",
+      "bag": "The bag should show {quantity} White M {name}, total {total}, and label \"{label}\".",
+      "form": "Checkout should show Alex Example, the registered buyer email, Calle Demo 12, Madrid, 28001 and submit text \"{submit}\".",
+      "order": "The order should contain {quantity} White M {name} at {price} each, total {total}, delivery to Alex Example at Calle Demo 12, Madrid, 28001, and an empty bag.",
+      "history": "The single history card should reference the confirmed order number, show {quantity} pcs., total {total}, and status New."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "input": {
+    "query": "core tee"
+  },
+  "expected": {
+    "products": [
+      ""
+    ],
+    "countText": "{count, plural, one {# piece in the collection} other {# pieces in the collection}}",
+    "message": "Search for {query} should show {products} and {countText}.",
+    "locale": "en-GB",
+    "countMessage": "The search result counter should display {countText}.",
+    "emptyProductsText": "no products"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "input": {
+    "size": "L"
+  },
+  "expected": {
+    "notification": "Selected option: L / White.",
+    "size": "L",
+    "colour": "White",
+    "quantity": "1"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "preconditions": {
+    "product": {
+      "price": 3200,
+      "variants": [
+        {
+          "id": "white-m",
+          "size": "M",
+          "color": "White",
+          "colorHex": "#FFFFFF",
+          "stock": 3
+        }
+      ],
+      "name": "Checkout Test Tee",
+      "description": "A product for an isolated checkout case.",
+      "category": "T-shirts",
+      "imageKey": "basic-tee"
+    },
+    "quantity": 2,
+    "remainingStock": 1,
+    "sellerEmail": "stock-seller-{uuid}@example.test",
+    "buyerEmail": "stock-buyer-{uuid}@example.test"
+  },
+  "input": {
+    "order": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    }
+  },
+  "expected": {
+    "error": "Product «Checkout Test Tee», M, White: stock has changed. Check your bag.",
+    "status": 400
+  }
+}

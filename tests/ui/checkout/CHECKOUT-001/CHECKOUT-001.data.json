@@ -1,0 +1,59 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "buyerEmail": "checkout-{uuid}@example.test"
+  },
+  "input": {
+    "contact": {
+      "recipientName": "Alex Example"
+    },
+    "shippingAddress": {
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001"
+    }
+  },
+  "expected": {
+    "numberPattern": "^FM-\\d+$",
+    "order": {
+      "bagLabel": "Open bag, items: 0",
+      "items": [
+        {
+          "name": "Core Tee",
+          "variant": "Size M · White",
+          "quantityAndPrice": "{quantity} pcs. × {price}"
+        }
+      ],
+      "total": "{total}",
+      "delivery": {
+        "recipientName": "Alex Example",
+        "addressLines": [
+          "Calle Demo 12",
+          "Madrid, 28001"
+        ]
+      }
+    },
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "standardDelivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "notificationPattern": "^Order FM-\\d+ confirmed\\.$",
+    "submission": {
+      "submitButtonText": "Place order for {total}",
+      "confirmationText": "Order confirmed."
+    },
+    "messages": {
+      "item": "{name} ({variant}), {quantityAndPrice}",
+      "submission": "The submit button should display \"{submitButtonText}\" before submission; after submission, the success notification text should match {notificationPattern}, and the confirmation heading should read \"{confirmationText}\".",
+      "orderDetails": "The displayed order should contain exactly {itemCount} item(s): {items}. Delivery recipient: {recipientName}. Delivery address: {address}. Order total: {total}. Order number should match {numberPattern}. Bag label: \"{bagLabel}\"."
+    }
+  }
+}

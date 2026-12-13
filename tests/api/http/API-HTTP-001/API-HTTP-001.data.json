@@ -1,0 +1,47 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test"
+  },
+  "variants": [
+    {
+      "name": "array body",
+      "body": "[]",
+      "headers": {
+        "Content-Type": "application/json",
+        "Origin": "/"
+      },
+      "status": 400,
+      "error": "Expected a JSON object."
+    },
+    {
+      "name": "null body",
+      "body": "null",
+      "headers": {
+        "Content-Type": "application/json",
+        "Origin": "/"
+      },
+      "status": 400,
+      "error": "Expected a JSON object."
+    },
+    {
+      "name": "plain text content type",
+      "body": "{}",
+      "headers": {
+        "Content-Type": "text/plain",
+        "Origin": "/"
+      },
+      "status": 415,
+      "error": "Use application/json."
+    },
+    {
+      "name": "foreign origin",
+      "body": "{}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Origin": "https://example.invalid"
+      },
+      "status": 403,
+      "error": "Cross-origin API requests are not allowed."
+    }
+  ]
+}

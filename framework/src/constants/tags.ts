@@ -1,0 +1,20 @@
+export const Tags = {
+  E2E: '@e2e',
+  MULTITAB: '@multitab',
+  UI: '@ui',
+  API: '@api',
+  MOCKED: '@mocked',
+  SMOKE: '@smoke',
+  SCREENSHOTS: '@screenshots',
+  CATALOG: '@catalog',
+  CHECKOUT: '@checkout',
+  AUTH: '@auth',
+  CART: '@cart',
+  WISHLIST: '@wishlist',
+  PRODUCT: '@product',
+  ORDER: '@order',
+  SESSION: '@session',
+  HTTP: '@http',
+  SELLER: '@seller',
+
+} as const;

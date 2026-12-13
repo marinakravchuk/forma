@@ -1,0 +1,24 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "buyerEmail": "checkout-{uuid}@example.test"
+  },
+  "input": {
+    "order": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    }
+  },
+  "expected": {
+    "createStatus": 201,
+    "cartStatus": 200,
+    "cart": []
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "variants": [
+    {
+      "name": "short name",
+      "input": {
+        "name": "A",
+        "email": "validation@example.test",
+        "password": "Coverage2026!",
+        "role": "buyer"
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Enter a name with at least 2 characters."
+        }
+      }
+    },
+    {
+      "name": "invalid email",
+      "input": {
+        "name": "Alex Example",
+        "email": "invalid",
+        "password": "Coverage2026!",
+        "role": "buyer"
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Check your email address."
+        }
+      }
+    },
+    {
+      "name": "short password",
+      "input": {
+        "name": "Alex Example",
+        "email": "validation@example.test",
+        "password": "short",
+        "role": "buyer"
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Use at least 8 characters for your password."
+        }
+      }
+    },
+    {
+      "name": "invalid role",
+      "input": {
+        "name": "Alex Example",
+        "email": "validation@example.test",
+        "password": "Coverage2026!",
+        "role": "admin"
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Choose buyer or seller."
+        }
+      }
+    },
+    {
+      "name": "missing shop name",
+      "input": {
+        "name": "Alex Example",
+        "email": "validation@example.test",
+        "password": "Coverage2026!",
+        "role": "seller",
+        "shopName": ""
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Enter a shop name."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "preconditions": {
+    "user": {
+      "name": "Alex Example",
+      "email": "ui-login-{uuid}@example.test",
+      "password": "Coverage2026!",
+      "role": "buyer"
+    }
+  },
+  "input": {
+    "email": "",
+    "password": "Coverage2026!"
+  },
+  "expected": {
+    "greeting": "Hello, Alex Example.",
+    "notification": "Hello, Alex Example."
+  }
+}

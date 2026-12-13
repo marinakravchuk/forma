@@ -1,0 +1,42 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-ui-{uuid}@example.test",
+    "buyerEmail": "buyer-ui-{uuid}@example.test",
+    "product": {
+      "name": "Studio Tee",
+      "description": "Cotton tee for seller order scenarios.",
+      "price": 4500,
+      "category": "T-shirts",
+      "imageKey": "basic-tee",
+      "variants": [
+        {
+          "id": "studio-m",
+          "size": "M",
+          "color": "White",
+          "colorHex": "#ffffff",
+          "stock": 20
+        }
+      ]
+    },
+    "quantity": 2,
+    "checkout": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    },
+    "status": "processing"
+  },
+  "input": {
+    "status": "cancelled"
+  },
+  "expected": {
+    "orderId": "",
+    "notification": "Order status updated",
+    "payment": "Payment: Refunded",
+    "options": [
+      "Cancelled"
+    ]
+  }
+}

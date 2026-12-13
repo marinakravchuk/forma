@@ -1,0 +1,70 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "buyerEmail": "checkout-{uuid}@example.test"
+  },
+  "input": {
+    "order": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    }
+  },
+  "expected": {
+    "order": {
+      "subtotal": 0,
+      "shippingCost": 0,
+      "total": 0,
+      "status": "new",
+      "payment": "demo",
+      "paymentStatus": "paid",
+      "refundAmount": 0,
+      "isDemo": true,
+      "sellerStatuses": {
+        "s2": "new"
+      },
+      "items": [
+        {
+          "productId": "p2",
+          "variantId": "p2-1-m",
+          "name": "Core Tee",
+          "size": "M",
+          "color": "White",
+          "quantity": 1,
+          "price": 0,
+          "sellerId": "s2",
+          "imageKey": "basic-tee"
+        }
+      ],
+      "customer": {
+        "name": "",
+        "email": ""
+      },
+      "shipping": {
+        "name": "",
+        "address": "",
+        "city": "",
+        "postalCode": ""
+      }
+    },
+    "createStatus": 201,
+    "ordersStatus": 200,
+    "idPattern": "^order-\\S+$",
+    "numberPattern": "^FM-\\d+$",
+    "createdAtPattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+    "contentType": "application/json",
+    "standardDelivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000,
+      "free": 0
+    },
+    "locale": "en-GB",
+    "message": "The order should use catalog unit price {price} cents, subtotal {subtotal}, delivery {shipping} and total {total} cents."
+  }
+}

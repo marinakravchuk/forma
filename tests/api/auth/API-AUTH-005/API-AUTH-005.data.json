@@ -1,0 +1,14 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test"
+  },
+  "input": {
+    "password": "WrongPassword2026!"
+  },
+  "expected": {
+    "status": 401,
+    "error": {
+      "error": "Incorrect email or password."
+    }
+  }
+}

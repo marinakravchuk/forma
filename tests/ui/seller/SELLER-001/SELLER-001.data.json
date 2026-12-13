@@ -1,0 +1,35 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-e2e-{uuid}@example.test",
+    "referenceProductId": "p2"
+  },
+  "input": {
+    "name": "Coverage Tee",
+    "description": "A cotton tee for a seller form scenario.",
+    "price": "",
+    "stocks": [
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "expected": {
+    "display": {
+      "notification": "Product added to your collection",
+      "names": [
+        "Coverage Tee"
+      ],
+      "prices": [
+        ""
+      ],
+      "statuses": [
+        "On sale"
+      ]
+    },
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "message": "The dashboard should show {name} at {price}, On sale, and {notification}."
+  }
+}

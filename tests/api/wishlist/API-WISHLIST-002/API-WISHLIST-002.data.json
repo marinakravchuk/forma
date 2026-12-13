@@ -1,0 +1,11 @@
+{
+  "input": {
+    "productId": "missing-product"
+  },
+  "expected": {
+    "status": 400,
+    "error": {
+      "error": "Product not found."
+    }
+  }
+}

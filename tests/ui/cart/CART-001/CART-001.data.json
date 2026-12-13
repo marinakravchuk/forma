@@ -1,0 +1,22 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "shipping": 590,
+    "quantity": 2,
+    "display": {
+      "quantity": "2",
+      "total": ""
+    },
+    "message": "The bag should show quantity {quantity} and total {total} without reloading."
+  }
+}

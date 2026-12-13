@@ -1,0 +1,105 @@
+name: FORMA product tests and delivery
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        description: Test scope
+        default: full
+        options: [full, api, ui, e2e, mocked, smoke]
+      case_id:
+        type: string
+        description: Optional single case ID (overrides suite)
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forma-${{ github.event_name }}-${{ github.ref }}-${{ inputs.suite || 'auto' }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: FORMA product checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CASE_ID: ${{ inputs.case_id }}
+      SUITE: ${{ inputs.case_id && 'case' || inputs.suite || 'full' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check case rules and types before Playwright
+        run: npm run check:code
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright and enforce the quality gate
+        run: node scripts/ci.mjs "$SUITE"
+      - name: Save Playwright evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-${{ env.SUITE }}-${{ github.run_attempt }}
+          path: ci-results/
+          retention-days: 7
+
+  deliver:
+    name: Verify the release candidate
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build storefront
+        run: |
+          npm ci
+          VITE_FORMA_API=true npm run build -w web
+      - name: Test the compiled storefront with the demo API
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/ci.mjs delivery
+      - name: Save preview evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-delivery-${{ github.run_attempt }}
+          path: ci-results/delivery/
+          retention-days: 7
+      - name: Package the verified storefront
+        if: success()
+        uses: actions/upload-artifact@v6
+        with:
+          name: forma-web-${{ github.sha }}-${{ github.run_attempt }}
+          path: web/dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish storefront
+    needs: deliver
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.has_pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

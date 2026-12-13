@@ -1,0 +1,34 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "checkout": {
+      "name": "Alex Example",
+      "delivery": "standard",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001"
+    },
+    "seller": {
+      "email": "mono@forma.demo",
+      "password": "Forma2026!"
+    }
+  },
+  "variants": [
+    {
+      "status": "delivered",
+      "error": "This status change is unavailable."
+    },
+    {
+      "status": "unknown",
+      "error": "Invalid order status."
+    }
+  ],
+  "expected": {
+    "status": 400
+  }
+}

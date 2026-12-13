@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["ci.config.ts", "preview.config.ts"]
+}

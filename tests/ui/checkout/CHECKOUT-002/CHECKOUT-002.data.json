@@ -1,0 +1,32 @@
+{
+  "preconditions": {
+    "buyerEmail": "e2e-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "input": {
+    "name": "Alex Example"
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "notificationPattern": "^Order FM-\\d+ confirmed\\.$",
+    "submission": {
+      "confirmation": "Order confirmed."
+    },
+    "details": {
+      "recipient": "Alex Example",
+      "pickup": "Collection point FORMA",
+      "total": ""
+    },
+    "messages": {
+      "submission": "Pickup submission should display Order confirmed. and a notification matching {pattern}.",
+      "details": "The order should show Alex Example, Collection point FORMA and total {total}, without a delivery charge."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+ci-results/
+blob-report/
+coverage/
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store
+.vscode/
+.idea/
+.forma-ai/
+.auth/

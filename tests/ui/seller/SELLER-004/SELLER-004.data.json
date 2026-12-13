@@ -1,0 +1,67 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-ui-{uuid}@example.test",
+    "buyerEmail": "buyer-ui-{uuid}@example.test",
+    "product": {
+      "name": "Studio Tee",
+      "description": "Cotton tee for seller order scenarios.",
+      "price": 4500,
+      "category": "T-shirts",
+      "imageKey": "basic-tee",
+      "variants": [
+        {
+          "id": "studio-m",
+          "size": "M",
+          "color": "White",
+          "colorHex": "#ffffff",
+          "stock": 20
+        }
+      ]
+    },
+    "quantity": 2,
+    "checkout": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    }
+  },
+  "input": {
+    "statuses": [
+      "processing",
+      "shipped",
+      "delivered"
+    ]
+  },
+  "expected": {
+    "orderId": "",
+    "notification": "Order status updated",
+    "transitions": [
+      {
+        "status": "processing",
+        "options": [
+          "Processing",
+          "Shipped",
+          "Cancelled"
+        ],
+        "message": "The order should become Processing, allow Processing/Shipped/Cancelled, and display Order status updated."
+      },
+      {
+        "status": "shipped",
+        "options": [
+          "Shipped",
+          "Delivered"
+        ],
+        "message": "The order should become Shipped, allow only Shipped/Delivered, and display Order status updated."
+      },
+      {
+        "status": "delivered",
+        "options": [
+          "Delivered"
+        ],
+        "message": "The order should become Delivered, retain only Delivered, and display Order status updated."
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "input": {
+    "body": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    }
+  },
+  "expected": {
+    "status": 400,
+    "error": "Add items to your bag first."
+  },
+  "preconditions": {
+    "buyerEmail": "empty-cart-{uuid}@example.test"
+  }
+}

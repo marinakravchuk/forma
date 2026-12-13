@@ -1,0 +1,17 @@
+{
+  "input": {
+    "productId": "p2"
+  },
+  "expected": {
+    "saved": {
+      "notification": "Saved to favourites",
+      "pressed": "true",
+      "header": "Favourites, 1 items"
+    },
+    "removed": {
+      "notification": "Removed from favourites",
+      "pressed": "false",
+      "header": "Favourites"
+    }
+  }
+}

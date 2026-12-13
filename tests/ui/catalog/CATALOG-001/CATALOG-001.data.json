@@ -1,0 +1,15 @@
+{
+  "input": {
+    "categoryId": "trousers",
+    "category": "Trousers"
+  },
+  "expected": {
+    "products": [
+      ""
+    ],
+    "countText": "{count, plural, one {# piece in the collection} other {# pieces in the collection}}",
+    "locale": "en-GB",
+    "countMessage": "The filtered collection counter should display {countText}.",
+    "message": "The {category} collection should contain {products} and show {countText}."
+  }
+}

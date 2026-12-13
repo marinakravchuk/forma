@@ -1,0 +1,54 @@
+{
+  "preconditions": {
+    "buyerEmail": "mock-checkout-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "input": {
+    "contact": {
+      "recipientName": "Alex Example"
+    },
+    "shippingAddress": {
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001"
+    }
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "standardDelivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "messages": {
+      "order": "The confirmed order should show {quantity} × {name} ({size}, {color}) at {price}, total {total}, delivery to Alex Example at Calle Demo 12, Madrid, 28001, and an empty bag."
+    },
+    "pendingText": "Placing order…",
+    "confirmationCount": 0,
+    "confirmation": "Order confirmed.",
+    "notificationPattern": "^Order FM-\\d+ confirmed\\.$",
+    "numberPattern": "^FM-\\d+$",
+    "errorCount": 0,
+    "order": {
+      "recipientName": "Alex Example",
+      "address": "Calle Demo 12\nMadrid, 28001",
+      "names": [
+        ""
+      ],
+      "variants": [
+        "Size {size} · {color}"
+      ],
+      "quantities": [
+        "{quantity} pcs. × {price}"
+      ],
+      "total": "",
+      "bagLabel": "Open bag, items: 0"
+    }
+  }
+}

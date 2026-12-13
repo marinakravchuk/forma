@@ -1,0 +1,17 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test"
+  },
+  "input": {
+    "name": "Alex Example",
+    "email": "validation@example.test",
+    "password": "Coverage2026!",
+    "role": "buyer"
+  },
+  "expected": {
+    "status": 400,
+    "error": {
+      "error": "An account with this email already exists. Try signing in."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "preconditions": {
+    "sellerEmail": "atomic-seller-{uuid}@example.test",
+    "buyerEmail": "atomic-buyer-{uuid}@example.test",
+    "products": [
+      {
+        "price": 2700,
+        "variants": [
+          {
+            "id": "available-white-m",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#FFFFFF",
+            "stock": 5
+          }
+        ],
+        "name": "Available Test Tee",
+        "description": "A product for an isolated checkout case.",
+        "category": "T-shirts",
+        "imageKey": "basic-tee"
+      },
+      {
+        "price": 1800,
+        "variants": [
+          {
+            "id": "limited-white-m",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#FFFFFF",
+            "stock": 3
+          }
+        ],
+        "name": "Limited Test Tee",
+        "description": "A product for an isolated checkout case.",
+        "category": "T-shirts",
+        "imageKey": "basic-tee"
+      }
+    ],
+    "quantities": [
+      2,
+      2
+    ],
+    "remainingStock": 1
+  },
+  "input": {
+    "order": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    },
+    "removeQuantity": 0
+  },
+  "expected": {
+    "locale": "en-GB",
+    "rejectStatus": 400,
+    "updateStatus": 200,
+    "createStatus": 201,
+    "delivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "blockedLineId": "",
+    "error": {
+      "error": "Product «{name}», {size}, {color}: stock has changed. Check your bag."
+    },
+    "recovery": {
+      "items": [
+        {
+          "productId": "",
+          "variantId": "",
+          "name": "",
+          "quantity": 2,
+          "price": 0
+        }
+      ],
+      "subtotal": 0,
+      "shippingCost": 0,
+      "total": 0
+    },
+    "message": "Recovery should create only two {name} units at {price} cents each, subtotal {subtotal}, delivery {shipping} and total {total} cents."
+  }
+}

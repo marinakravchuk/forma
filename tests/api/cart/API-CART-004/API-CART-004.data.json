@@ -1,0 +1,63 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "variants": [
+    {
+      "name": "missing line",
+      "input": {
+        "lineId": "missing",
+        "quantity": 1
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "This item is no longer in your bag."
+        }
+      }
+    },
+    {
+      "name": "negative quantity",
+      "input": {
+        "lineId": "p2:p2-1-m",
+        "quantity": -1
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Enter a whole number."
+        }
+      }
+    },
+    {
+      "name": "fractional quantity",
+      "input": {
+        "lineId": "p2:p2-1-m",
+        "quantity": 1.5
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Invalid quantity."
+        }
+      }
+    },
+    {
+      "name": "quantity above stock",
+      "input": {
+        "lineId": "p2:p2-1-m",
+        "quantity": 999
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Not enough stock in this size and colour."
+        }
+      }
+    }
+  ]
+}

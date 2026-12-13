@@ -1,0 +1,39 @@
+{
+  "preconditions": {
+    "buyerEmail": "download-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "checkout": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    },
+    "seller": {
+      "email": "mono@forma.demo",
+      "password": "Forma2026!"
+    },
+    "cancelledStatus": "cancelled"
+  },
+  "expected": {
+    "orderId": "",
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "shippingCost": 590,
+    "status": "Cancelled",
+    "address": "Address: Calle Demo 12, Madrid, 28001",
+    "notification": "Your order confirmation is ready to download.",
+    "file": {
+      "name": "FORMA-{number}.txt",
+      "content": "FORMA — demo order confirmation\nOrder: {number}\nDate: {date}\nBuyer: Alex Example\nEmail: {email}\nStatus: {status}\n\nMONO\nShop status: {status}\nCore Tee | M / White | 1 pcs. × {unitPrice} = {unitPrice}\n\nItems: {unitPrice}\nDelivery: {shipping}\nOriginal total: {total}\nRefunded: {refund}\nTotal after refunds: {remaining}\n\nRecipient: Alex Example\n{address}\n\nSimulated payment. This document is not a tax receipt."
+    },
+    "message": "The complete TXT confirmation content should use the prepared order number/date and buyer email, identify Buyer as Alex Example, show one White M Core Tee at {unitPrice}, delivery {shipping}, original total {total}, refund {refund}, remaining total {remaining}, recipient Alex Example and status {status}.",
+    "zeroAmount": 0
+  }
+}

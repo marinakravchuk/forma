@@ -1,0 +1,85 @@
+{
+  "preconditions": {
+    "buyerEmail": "e2e-tabs-003-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 2
+    }
+  },
+  "input": {
+    "contact": {
+      "recipientName": "Alex Example"
+    },
+    "shippingAddress": {
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001"
+    },
+    "product": {
+      "id": "p3",
+      "variantId": "p3-1-m",
+      "colour": "Chocolate",
+      "size": "M",
+      "quantity": 1
+    }
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "delivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "form": {
+      "name": "Alex Example",
+      "email": "",
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001",
+      "submit": "Place order for {total}"
+    },
+    "order": {
+      "names": [
+        ""
+      ],
+      "variants": [
+        "Size {size} · {color}"
+      ],
+      "quantities": [
+        "{quantity} pcs. × {price}"
+      ],
+      "recipient": "Alex Example",
+      "address": "Calle Demo 12\nMadrid, 28001",
+      "total": "",
+      "bagLabel": "Open bag, items: 0"
+    },
+    "history": {
+      "count": 1,
+      "number": "Order {number}",
+      "total": "",
+      "quantity": "{quantity} pcs.",
+      "status": "New"
+    },
+    "messages": {
+      "form": "Checkout should show Alex Example, the registered buyer email, Calle Demo 12, Madrid, 28001 and submit text \"{submit}\".",
+      "order": "The order should contain {quantity} {color} {size} {name} at {price} each, total {total}, delivery to Alex Example at Calle Demo 12, Madrid, 28001, and an empty bag.",
+      "history": "The single history card should reference the confirmed order number, show {quantity} pcs., total {total}, and status New."
+    },
+    "confirmation": "Order confirmed.",
+    "numberPattern": "^FM-\\d+$",
+    "notificationPattern": "^Order FM-\\d+ confirmed\\.$",
+    "quantity": "2",
+    "emptyBag": "Open bag, items: 0",
+    "bagLabel": "Open bag, items: {quantity}",
+    "error": "This item is no longer in your bag.",
+    "emptyTitle": "Your bag is empty",
+    "added": "Added to bag",
+    "replacementNames": [
+      ""
+    ],
+    "replacementQuantity": "1"
+  }
+}

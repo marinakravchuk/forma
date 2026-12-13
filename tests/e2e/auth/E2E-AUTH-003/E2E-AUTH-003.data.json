@@ -1,0 +1,48 @@
+{
+  "preconditions": {
+    "user": {
+      "name": "Jordan Seller",
+      "email": "auth-existing-seller-{uuid}@example.test",
+      "password": "ExistingSeller2026!",
+      "role": "seller",
+      "shopName": "Original Studio",
+      "city": "Barcelona"
+    }
+  },
+  "input": {
+    "registration": {
+      "name": "Alex Seller",
+      "email": "",
+      "password": "NewSeller2026!",
+      "shopName": "Second Studio",
+      "city": "Madrid"
+    },
+    "password": ""
+  },
+  "expected": {
+    "locale": "en-GB",
+    "absent": 0,
+    "duplicateError": "An account with this email already exists. Try signing in.",
+    "loginError": "Incorrect email or password.",
+    "loginButton": "Sign in to your account",
+    "retained": {
+      "name": "Alex Seller",
+      "email": "",
+      "shop": "Second Studio",
+      "city": "Madrid"
+    },
+    "reset": {
+      "email": "",
+      "password": ""
+    },
+    "shop": {
+      "heading": "Shop overview",
+      "name": "",
+      "city": ""
+    },
+    "notification": "Hello, {name}.",
+    "messages": {
+      "shop": "Successful sign-in should open Shop overview for the existing shop {shop} in {city}, preserving its identity rather than the rejected registration values."
+    }
+  }
+}

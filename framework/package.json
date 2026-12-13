@@ -1,0 +1,24 @@
+{
+  "name": "@forma/framework",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/fixtures/test.ts",
+    "./constants": "./src/constants/tags.ts",
+    "./routes": "./src/config/routes.ts",
+    "./api": "./src/api/FormaApi.ts",
+    "./api-test": "./src/fixtures/api.ts",
+    "./data": "./src/data/uniqueEmail.ts",
+    "./models/order": "./src/models/order.ts",
+    "./format": "./src/data/formatMessage.ts",
+    "./mocked-test": "./src/fixtures/mocked.ts",
+    "./tabs-test": "./src/fixtures/tabs.ts"
+  },
+  "peerDependencies": {
+    "@playwright/test": "1.66.0"
+  },
+  "dependencies": {
+    "intl-messageformat": "^12.2.1"
+  }
+}

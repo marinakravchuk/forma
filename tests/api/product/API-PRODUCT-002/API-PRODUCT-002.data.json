@@ -1,0 +1,28 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-{uuid}@example.test",
+    "product": {
+      "name": "Coverage Tee",
+      "description": "Cotton tee for an isolated product case.",
+      "price": 4500,
+      "category": "T-shirts",
+      "imageKey": "basic-tee",
+      "variants": [
+        {
+          "id": "coverage-m",
+          "size": "M",
+          "color": "White",
+          "colorHex": "#ffffff",
+          "stock": 5
+        }
+      ]
+    }
+  },
+  "input": {
+    "name": "Updated Coverage Tee",
+    "price": 5100
+  },
+  "expected": {
+    "status": 200
+  }
+}

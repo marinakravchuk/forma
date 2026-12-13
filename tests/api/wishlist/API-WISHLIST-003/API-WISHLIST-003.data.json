@@ -1,0 +1,15 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test",
+    "otherEmail": "other-{uuid}@example.test"
+  },
+  "input": {
+    "productId": "p2"
+  },
+  "expected": {
+    "saved": [
+      "p2"
+    ],
+    "empty": []
+  }
+}

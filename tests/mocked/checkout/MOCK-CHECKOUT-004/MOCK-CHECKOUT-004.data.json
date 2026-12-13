@@ -1,0 +1,48 @@
+{
+  "preconditions": {
+    "buyerEmail": "mock-checkout-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    }
+  },
+  "input": {
+    "contact": {
+      "recipientName": "Alex Example"
+    },
+    "shippingAddress": {
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001"
+    }
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "standardDelivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "retained": {
+      "recipientName": "Alex Example",
+      "street": "Calle Demo 12",
+      "city": "Madrid",
+      "postcode": "28001",
+      "productName": "",
+      "quantity": "",
+      "total": "",
+      "bagLabel": "Open bag, items: {quantity}"
+    },
+    "submitButtonText": "Place order for {total}",
+    "messages": {
+      "retained": "Checkout should retain Alex Example, Calle Demo 12, Madrid, 28001 and {quantity} × {name}, with total {total} and bag label \"{bagLabel}\".",
+      "submit": "The submit button should display \"{submitButtonText}\".",
+      "error": "Checkout should show \"{error}\" in the form and notification."
+    },
+    "error": "Failed to fetch",
+    "confirmationCount": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "preconditions": {
+    "user": {
+      "name": "Alex Recovery",
+      "email": "auth-recovery-{uuid}@example.test",
+      "password": "Recovery2026!",
+      "role": "buyer"
+    }
+  },
+  "input": {
+    "invalidEmail": "alex.example.test",
+    "wrongPassword": "Incorrect2026!",
+    "email": "",
+    "password": ""
+  },
+  "expected": {
+    "locale": "en-GB",
+    "empty": "",
+    "absent": 0,
+    "missing": true,
+    "emailMismatch": true,
+    "loginError": "Incorrect email or password.",
+    "email": "",
+    "greeting": "Hello, {name}.",
+    "notification": "Hello, {name}.",
+    "signedOut": "Signed out.",
+    "guestLabel": "Sign in to your account",
+    "messages": {
+      "success": "Signing in should display Hello, {name}. in the notification and account greeting."
+    }
+  }
+}

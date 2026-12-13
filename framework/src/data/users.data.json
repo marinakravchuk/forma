@@ -1,0 +1,13 @@
+{
+  "buyer": {
+    "name": "Test Buyer",
+    "password": "FormaBuyer2026!",
+    "role": "buyer"
+  },
+  "seller": {
+    "name": "Test Seller",
+    "password": "FormaSeller2026!",
+    "role": "seller",
+    "shopName": "Test Shop"
+  }
+}

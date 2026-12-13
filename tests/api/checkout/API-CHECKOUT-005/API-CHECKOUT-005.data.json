@@ -1,0 +1,120 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "buyerEmail": "validation-{uuid}@example.test"
+  },
+  "variants": [
+    {
+      "name": "missing recipient name",
+      "input": {
+        "body": {
+          "address": "Calle Demo 12",
+          "city": "Madrid",
+          "postalCode": "28001",
+          "delivery": "standard"
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Invalid name."
+      }
+    },
+    {
+      "name": "missing street address",
+      "input": {
+        "body": {
+          "name": "Alex Example",
+          "city": "Madrid",
+          "postalCode": "28001",
+          "delivery": "standard"
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Enter the address, city and postcode."
+      }
+    },
+    {
+      "name": "missing city",
+      "input": {
+        "body": {
+          "name": "Alex Example",
+          "address": "Calle Demo 12",
+          "postalCode": "28001",
+          "delivery": "standard"
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Enter the address, city and postcode."
+      }
+    },
+    {
+      "name": "missing postcode",
+      "input": {
+        "body": {
+          "name": "Alex Example",
+          "address": "Calle Demo 12",
+          "city": "Madrid",
+          "delivery": "standard"
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Enter the address, city and postcode."
+      }
+    },
+    {
+      "name": "unknown delivery method",
+      "input": {
+        "body": {
+          "name": "Alex Example",
+          "address": "Calle Demo 12",
+          "city": "Madrid",
+          "postalCode": "28001",
+          "delivery": "express"
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Choose a delivery method."
+      }
+    },
+    {
+      "name": "blank recipient name",
+      "input": {
+        "body": {
+          "name": "   ",
+          "address": "Calle Demo 12",
+          "city": "Madrid",
+          "postalCode": "28001",
+          "delivery": "standard"
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Enter the recipient’s name."
+      }
+    },
+    {
+      "name": "numeric street address",
+      "input": {
+        "body": {
+          "name": "Alex Example",
+          "address": 123,
+          "city": "Madrid",
+          "postalCode": "28001",
+          "delivery": "standard"
+        }
+      },
+      "expected": {
+        "status": 400,
+        "error": "Invalid address."
+      }
+    }
+  ]
+}

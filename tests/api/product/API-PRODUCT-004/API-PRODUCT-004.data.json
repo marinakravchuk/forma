@@ -1,0 +1,213 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-{uuid}@example.test"
+  },
+  "variants": [
+    {
+      "name": "short name",
+      "input": {
+        "name": "AB",
+        "description": "Cotton tee for an isolated product case.",
+        "price": 4500,
+        "category": "T-shirts",
+        "imageKey": "basic-tee",
+        "variants": [
+          {
+            "id": "coverage-m",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": 5
+          }
+        ]
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Product names must contain at least 3 characters."
+        }
+      }
+    },
+    {
+      "name": "zero price",
+      "input": {
+        "name": "Coverage Tee",
+        "description": "Cotton tee for an isolated product case.",
+        "price": 0,
+        "category": "T-shirts",
+        "imageKey": "basic-tee",
+        "variants": [
+          {
+            "id": "coverage-m",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": 5
+          }
+        ]
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Enter a positive price in euro cents."
+        }
+      }
+    },
+    {
+      "name": "invalid category",
+      "input": {
+        "name": "Coverage Tee",
+        "description": "Cotton tee for an isolated product case.",
+        "price": 4500,
+        "category": "Shoes",
+        "imageKey": "basic-tee",
+        "variants": [
+          {
+            "id": "coverage-m",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": 5
+          }
+        ]
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Choose a category."
+        }
+      }
+    },
+    {
+      "name": "empty variants",
+      "input": {
+        "name": "Coverage Tee",
+        "description": "Cotton tee for an isolated product case.",
+        "price": 4500,
+        "category": "T-shirts",
+        "imageKey": "basic-tee",
+        "variants": []
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Add at least one size and colour."
+        }
+      }
+    },
+    {
+      "name": "duplicate combinations",
+      "input": {
+        "name": "Coverage Tee",
+        "description": "Cotton tee for an isolated product case.",
+        "price": 4500,
+        "category": "T-shirts",
+        "imageKey": "basic-tee",
+        "variants": [
+          {
+            "id": "coverage-m",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": 5
+          },
+          {
+            "id": "another",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": 5
+          }
+        ]
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "This size and colour already exist."
+        }
+      }
+    },
+    {
+      "name": "negative stock",
+      "input": {
+        "name": "Coverage Tee",
+        "description": "Cotton tee for an isolated product case.",
+        "price": 4500,
+        "category": "T-shirts",
+        "imageKey": "basic-tee",
+        "variants": [
+          {
+            "id": "coverage-m",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": -1
+          }
+        ]
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Stock must be a non-negative whole number."
+        }
+      }
+    },
+    {
+      "name": "blank size",
+      "input": {
+        "name": "Coverage Tee",
+        "description": "Cotton tee for an isolated product case.",
+        "price": 4500,
+        "category": "T-shirts",
+        "imageKey": "basic-tee",
+        "variants": [
+          {
+            "id": "coverage-m",
+            "size": "",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": 5
+          }
+        ]
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Specify a size and colour for each variant."
+        }
+      }
+    },
+    {
+      "name": "duplicate variant IDs",
+      "input": {
+        "name": "Coverage Tee",
+        "description": "Cotton tee for an isolated product case.",
+        "price": 4500,
+        "category": "T-shirts",
+        "imageKey": "basic-tee",
+        "variants": [
+          {
+            "id": "coverage-m",
+            "size": "M",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": 5
+          },
+          {
+            "id": "coverage-m",
+            "size": "L",
+            "color": "White",
+            "colorHex": "#ffffff",
+            "stock": 5
+          }
+        ]
+      },
+      "expected": {
+        "status": 400,
+        "error": {
+          "error": "Each variant needs a unique ID."
+        }
+      }
+    }
+  ]
+}

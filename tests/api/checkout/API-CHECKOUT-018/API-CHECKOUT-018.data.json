@@ -1,0 +1,53 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "buyerEmail": "checkout-{uuid}@example.test"
+  },
+  "input": {
+    "order": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard",
+      "subtotal": 1,
+      "shippingCost": 0,
+      "total": 1,
+      "items": [
+        {
+          "productId": "p2",
+          "variantId": "p2-1-m",
+          "quantity": 999,
+          "price": 1
+        }
+      ]
+    }
+  },
+  "expected": {
+    "order": {
+      "subtotal": 0,
+      "shippingCost": 0,
+      "total": 0,
+      "items": [
+        {
+          "productId": "p2",
+          "variantId": "p2-1-m",
+          "quantity": 1,
+          "price": 0
+        }
+      ]
+    },
+    "status": 201,
+    "standardDelivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000,
+      "free": 0
+    },
+    "locale": "en-GB",
+    "message": "The order should use catalog unit price {price} cents, subtotal {subtotal}, delivery {shipping} and total {total} cents."
+  }
+}

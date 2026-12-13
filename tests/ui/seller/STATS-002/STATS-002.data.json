@@ -1,0 +1,65 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-ui-{uuid}@example.test",
+    "buyerEmail": "buyer-ui-{uuid}@example.test",
+    "product": {
+      "name": "Studio Tee",
+      "description": "Cotton tee for seller order scenarios.",
+      "price": 4500,
+      "category": "T-shirts",
+      "imageKey": "basic-tee",
+      "variants": [
+        {
+          "id": "studio-m",
+          "size": "M",
+          "color": "White",
+          "colorHex": "#ffffff",
+          "stock": 20
+        }
+      ]
+    },
+    "quantity": 2,
+    "checkout": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    },
+    "cancelledQuantity": 1,
+    "cancelledStatus": "cancelled"
+  },
+  "expected": {
+    "orderId": "",
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "display": {
+      "metrics": [
+        "",
+        "1",
+        "",
+        "1"
+      ],
+      "notes": [
+        "2 items sold",
+        "1 customers",
+        "Selected period",
+        "In your catalogue"
+      ],
+      "topName": [
+        "Studio Tee"
+      ],
+      "topUnits": [
+        "Sold: 2"
+      ],
+      "topRevenue": "",
+      "chartRevenue": [
+        ""
+      ]
+    },
+    "message": "Shop statistics should show revenue {revenue}, one paid order, average {revenue}, one active product, two items sold and one customer. Studio Tee should lead with two units and {revenue}; cancelled sales and shipping must be excluded. The sales chart should contain exactly one non-zero bucket of {revenue}.",
+    "zeroRevenue": "€0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "preconditions": {
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "otherCart": {
+      "productId": "p2",
+      "variantId": "p2-1-l",
+      "quantity": 2
+    },
+    "buyerEmail": "purchaser-{uuid}@example.test",
+    "otherBuyerEmail": "neighbour-{uuid}@example.test"
+  },
+  "input": {
+    "order": {
+      "name": "Alex Example",
+      "address": "Calle Demo 12",
+      "city": "Madrid",
+      "postalCode": "28001",
+      "delivery": "standard"
+    }
+  },
+  "expected": {
+    "status": 201,
+    "otherBuyerOrders": [],
+    "cart": []
+  }
+}

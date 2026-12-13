@@ -1,0 +1,19 @@
+{
+  "preconditions": {
+    "buyerEmail": "buyer-{uuid}@example.test",
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 6
+    },
+    "guestCart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 5
+    }
+  },
+  "expected": {
+    "quantity": 8,
+    "lineCount": 1
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "preconditions": {
+    "owner": {
+      "name": "Alex Owner",
+      "email": "owner-{uuid}@example.test",
+      "password": "Owner2026!",
+      "role": "buyer"
+    },
+    "viewer": {
+      "name": "Blair Viewer",
+      "email": "viewer-{uuid}@example.test",
+      "password": "Viewer2026!",
+      "role": "buyer"
+    },
+    "cart": {
+      "productId": "p2",
+      "variantId": "p2-1-m",
+      "quantity": 1
+    },
+    "checkout": {
+      "name": "Private Recipient",
+      "address": "Calle Private 27",
+      "city": "Madrid",
+      "postalCode": "28002",
+      "delivery": "standard"
+    }
+  },
+  "input": {
+    "owner": {
+      "email": "",
+      "password": ""
+    },
+    "viewer": {
+      "email": "",
+      "password": ""
+    }
+  },
+  "expected": {
+    "money": {
+      "locale": "en-GB",
+      "currency": "EUR"
+    },
+    "delivery": {
+      "cost": 590,
+      "freeFromSubtotal": 12000
+    },
+    "orderId": "",
+    "absent": 0,
+    "ownerOrderCount": 1,
+    "ownerGreeting": "Hello, {name}.",
+    "viewerGreeting": "Hello, {name}.",
+    "viewerLabel": "Account: {name}",
+    "signedOut": "Signed out.",
+    "guestLabel": "Sign in to your account",
+    "noOrders": "No orders yet",
+    "unavailable": "Order unavailable",
+    "historyNumber": "Order {number}",
+    "details": {
+      "number": "",
+      "names": [
+        ""
+      ],
+      "variants": [
+        "Size {size} · {color}"
+      ],
+      "quantities": [
+        "{quantity} pcs. × {price}"
+      ],
+      "recipient": "Private Recipient",
+      "address": "Calle Private 27\nMadrid, 28002",
+      "total": ""
+    },
+    "message": "The owner should see the prepared order number, {quantity} {name} ({size}, {color}) at {price}, total {total}, and delivery to Private Recipient, Calle Private 27, Madrid, 28002."
+  }
+}

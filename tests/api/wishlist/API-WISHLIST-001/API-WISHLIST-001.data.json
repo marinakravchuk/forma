@@ -1,0 +1,12 @@
+{
+  "input": {
+    "productId": "p2"
+  },
+  "expected": {
+    "status": 200,
+    "saved": [
+      "p2"
+    ],
+    "empty": []
+  }
+}

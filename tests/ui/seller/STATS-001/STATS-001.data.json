@@ -1,0 +1,21 @@
+{
+  "preconditions": {
+    "sellerEmail": "seller-ui-{uuid}@example.test"
+  },
+  "expected": {
+    "metrics": [
+      "€0",
+      "0",
+      "€0",
+      "0"
+    ],
+    "notes": [
+      "0 items sold",
+      "0 customers",
+      "Selected period",
+      "In your catalogue"
+    ],
+    "empty": "No sales yet.",
+    "topCount": 0
+  }
+}
